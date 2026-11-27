@@ -1,0 +1,43 @@
+<section>
+    <h3>Types tree<span class="fragment" data-fragment-index="0">, with extensions</span></h3>
+
+    <div class="type-stage">
+        <div class="type-scene">
+            <ul class="type-tree">
+                <li>
+                    <span class="type-anchor">
+                        <span class="type-node is-root fragment" data-fragment-index="1">FormType<small>the root</small></span>
+                        <span class="type-ext fragment" data-fragment-index="7" style="--z: 1">FormTypeValidatorExtension</span>
+                        <span class="type-ext fragment" data-fragment-index="8" style="--z: 2">FormTypeCsrfExtension</span>
+                    </span>
+                    <ul class="fragment" data-fragment-index="2">
+                        <li>
+                            <span class="type-anchor">
+                                <span class="type-node">TextType</span>
+                                <span class="type-ext is-yours fragment" data-fragment-index="9" style="--z: 1">CharacterCounterExtension<small>your extension</small></span>
+                            </span>
+                            <ul class="fragment" data-fragment-index="3">
+                                <li><span class="type-node">EmailType</span></li>
+                                <li>
+                                    <span class="type-node">TelType</span>
+                                    <ul class="fragment" data-fragment-index="5">
+                                        <li><span class="type-node is-yours">PrefixPhoneType<small>your type</small></span></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <span class="type-node">ChoiceType</span>
+                            <ul class="fragment" data-fragment-index="3">
+                                <li><span class="type-node">EnumType</span></li>
+                                <li><span class="type-node">EntityType</span></li>
+                            </ul>
+                        </li>
+                        <li class="fragment" data-fragment-index="4"><span class="type-node is-yours">ContactType<small>your form</small></span></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <span class="type-tilt fragment" data-fragment-index="6"></span>
+    </div>
+</section>

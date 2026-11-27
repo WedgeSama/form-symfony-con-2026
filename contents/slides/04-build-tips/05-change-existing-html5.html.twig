@@ -1,0 +1,29 @@
+<section data-since="2.0 / 2.3">
+    <h3>
+        Customize existing
+    </h3>
+
+    <p class="slide-lead">
+        Add/Update on view vars
+    </p>
+
+    <pre class="code-block fragment"><code class="language-php" data-trim data-line-numbers="|6-9|11-16">
+use Symfony\Component\Form\AbstractTypeExtension;
+use Symfony\Component\Form\Extension\Core\Type\FormType;
+
+final class NoHtml5ValidationExtension extends AbstractTypeExtension
+{
+    public static function getExtendedTypes(): iterable
+    {
+        yield FormType::class;
+    }
+
+    public function buildView(FormView $view, FormInterface $form, array $options): void
+    {
+        if (!$view->parent) {
+            $view->vars['attr']['novalidate'] = 'novalidate';
+        }
+    }
+}
+    </code></pre>
+</section>

@@ -1,0 +1,97 @@
+<section data-since="2.3">
+    <h3>Share fields with <code>inherit_data</code></h3>
+
+    <div class="r-stack">
+        <div class="fragment" data-fragment-index="1">
+            <div class="fragment fade-out" data-fragment-index="5">
+                <pre class="code-block"><code class="language-php" data-trim data-fragment-index="2">
+#[ORM\Entity]
+class Contact
+{
+    use AddressTrait;
+
+    #[ORM\Column(length: 255)]
+    private ?string $name = null;
+    // email, phone…
+}
+                </code></pre>
+
+                <pre class="code-block"><code class="language-php" data-trim data-fragment-index="3">
+trait AddressTrait
+{
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $street = null;
+
+    #[ORM\Column(length: 20, nullable: true)]
+    private ?string $postalCode = null;
+    // city, country, getters and setters…
+}
+                </code></pre>
+            </div>
+        </div>
+
+        <div class="fragment" data-fragment-index="5">
+        <pre class="code-block fragment fade-out" data-fragment-index="8"><code class="language-php" data-trim data-line-numbers="|6-17|24" data-fragment-index="6">
+final class AddressType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('street', TextType::class, [
+                'required' => false,
+            ])
+            ->add('postalCode', TextType::class, [
+                'required' => false,
+            ])
+            ->add('city', TextType::class, [
+                'required' => false,
+            ])
+            ->add('country', CountryType::class, [
+                'required' => false,
+            ])
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'inherit_data' => true,
+        ]);
+    }
+}
+        </code></pre>
+        </div>
+
+        <div class="fragment" data-fragment-index="8">
+        <pre class="code-block fragment fade-out" data-fragment-index="11"><code class="language-php" data-trim data-line-numbers="|9-11|18" data-fragment-index="9">
+final class ContactType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('name')
+            ->add('email')
+            ->add('phone', PhoneType::class)
+            ->add('address', AddressType::class, [
+                'label' => 'Address',
+            ])
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => Contact::class,
+        ]);
+    }
+}
+        </code></pre>
+        </div>
+
+        <div class="fragment" data-fragment-index="11">
+            <p class="thesis-line">No data of its own, so no <code>*_SET_DATA</code> events</p>
+            <p class="thesis-line fragment" data-fragment-index="12">Forget dependent fields inside</p>
+            <p class="thesis-line fragment" data-fragment-index="13"><span class="accent-alert">Not</span> my favorite spell</p>
+        </div>
+    </div>
+</section>

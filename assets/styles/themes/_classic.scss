@@ -1,0 +1,27 @@
+@use 'sass:meta';
+
+// Classic theme (Shift+T): the original look — reveal's white theme, light purple/gold palette, github.css code.
+// Deep purple = arcane / the component's internals, gold = runes / highlights.
+html.theme-classic {
+    --fm-bg: #FAF8FF;
+    --fm-surface: #FFFFFF;
+    --fm-text: #1E1B3A;
+    --fm-muted: #5B5675;
+    --fm-border: #E6E1F5;
+
+    --fm-arcane: #4C1D95;       // purple — the component, its internals
+    --fm-arcane-dark: #2E1065;
+    --fm-arcane-soft: #EDE9FE;  // background of nested blocks
+    --fm-gold: #B45309;         // gold on light background — runes, "still here"
+    --fm-alert: #B91C1C;        // red — deprecated, removed, cursed
+    --fm-scroll: #F6EEDC;       // sepia — 2.0 "ancient scroll" code (Still here slides)
+    --fm-scroll-border: #D6C3A0;
+
+    // Dark slides: title + chapter transitions ("spell pages"), the only exception to the light theme
+    --fm-dark-bg: #1E1B3A;
+    --fm-dark-text: #F5F3FF;
+    --fm-dark-eyebrow: #F59E0B; // bright gold on dark background
+
+    // Code highlighting, scoped to this theme
+    @include meta.load-css('highlight.js/styles/github');
+}

@@ -1,0 +1,41 @@
+<section data-since="2.0">
+    <h3>
+        Customize existing
+    </h3>
+
+    <p class="slide-lead">
+        Add more feature to existing
+    </p>
+
+    <pre class="code-block fragment"><code class="language-php" data-trim data-line-numbers="|3-6|8-12|14-17">
+final class LabelIconExtension extends AbstractTypeExtension
+{
+    public static function getExtendedTypes(): iterable
+    {
+        yield FormType::class;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefault('icon', null);
+        $resolver->setAllowedTypes('icon', ['null', 'string']);
+    }
+
+    public function buildView(FormView $view, FormInterface $form, array $options): void
+    {
+        $view->vars['icon'] = $options['icon'];
+    }
+}
+    </code></pre>
+
+    <pre class="code-block fragment"><code class="language-twig" data-trim>
+{% verbatim %}
+{% block form_label_content %}
+    {%- if icon|default -%}
+        &lt;i class="{{ icon }}" aria-hidden="true"&gt;&lt;/i&gt;
+    {%- endif -%}
+    {{- parent() -}}
+{% endblock %}
+{% endverbatim %}
+    </code></pre>
+</section>

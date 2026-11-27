@@ -1,0 +1,81 @@
+<section data-since="7.4">
+    <h3>Multistep forms with <code>FormFlow</code></h3>
+
+    <div class="r-stack">
+        <div class="fragment" data-fragment-index="1">
+        <pre class="code-block fragment fade-out" data-fragment-index="6"><code class="language-php" data-trim data-fragment-index="2">
+final class Booking
+{
+    public string $currentStep = 'traveler';
+
+    #[Assert\NotBlank(groups: ['traveler'])]
+    #[Assert\Length(min: 2, max: 50, groups: ['traveler'])]
+    public ?string $name = null;
+
+    #[Assert\NotBlank(groups: ['traveler'])]
+    #[Assert\Email(groups: ['traveler'])]
+    public ?string $email = null;
+
+    #[Assert\NotBlank(groups: ['trip'])]
+    public ?string $destination = null;
+
+    #[Assert\NotNull(groups: ['trip'])]
+    #[Assert\Range(min: 1, max: 30, groups: ['trip'])]
+    public ?int $nights = 3;
+
+    #[Assert\IsTrue(message: 'You must accept the terms.', groups: ['confirm'])]
+    public bool $acceptTerms = false;
+}
+        </code></pre>
+        </div>
+
+        <div class="fragment" data-fragment-index="6">
+        <pre class="code-block fragment fade-out" data-fragment-index="12"><code class="language-php" data-trim data-line-numbers="|6-20|22-28" data-fragment-index="7">
+use Symfony\Component\Form\Flow\AbstractFlowType;
+use Symfony\Component\Form\Flow\Type\NavigatorFlowType;
+
+final class BookingType extends AbstractFlowType
+{
+    public function buildFormFlow(FormFlowBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->addStep('traveler', TravelerStepType::class, [
+                'inherit_data' => true,
+            ])
+            ->addStep('trip', TripStepType::class, [
+                'inherit_data' => true,
+            ])
+            ->addStep('confirm', ConfirmStepType::class, [
+                'inherit_data' => true,
+            ])
+            ->add('navigator', NavigatorFlowType::class)
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => Booking::class,
+            'step_property_path' => 'currentStep',
+        ]);
+    }
+}
+        </code></pre>
+        </div>
+
+        <div class="fragment" data-fragment-index="12">
+        <pre class="code-block fragment" data-fragment-index="12"><code class="language-php" data-trim data-fragment-index="13">
+final class TravelerStepType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('name', TextType::class)
+            ->add('email', EmailType::class)
+        ;
+    }
+}
+        </code></pre>
+    </div>
+    </div>
+</section>

@@ -1,0 +1,1025 @@
+// Themes (switched with Shift+T, assets/scripts/theme-switcher.ts): each one sets the --fm-* palette,
+// reveal's --r-* variables, its code highlighting and its own decorations, under a class on <html>.
+// The component blocks below are shared and only use the --fm-* tokens.
+@use 'themes/classic';
+@use 'themes/astral-codex';
+
+@import 'reveal.js/dist/reveal.css';
+@import 'reveal.js/dist/theme/white.css';
+
+.reveal {
+    background: var(--fm-bg);
+
+    h1, h2, h3 {
+        color: var(--fm-arcane-dark);
+        text-transform: none;
+        letter-spacing: normal;
+    }
+
+    p, li {
+        color: var(--fm-text);
+    }
+
+    .accent-arcane {
+        color: var(--fm-arcane);
+        font-weight: 700;
+    }
+
+    .accent-gold {
+        color: var(--fm-gold);
+        font-weight: 700;
+    }
+
+    .accent-alert {
+        color: var(--fm-alert);
+        font-weight: 700;
+    }
+
+    // Speaker slide (opening): centered card, photo + role.
+    .speaker-slide {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .speaker-photo {
+        width: 160px;
+        height: 160px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 50%;
+        border: 3px solid var(--fm-arcane);
+        padding: 5px;
+        box-sizing: border-box;
+        margin-bottom: 20px;
+    }
+
+    .speaker-line {
+        width: 55px;
+        height: 4px;
+        background: var(--fm-gold);
+        margin: 12px auto 16px;
+        border-radius: 2px;
+    }
+
+    .speaker-role {
+        color: var(--fm-muted);
+        font-size: 0.75em;
+    }
+
+    // Speaker handle with its social network icons (inline SVG from Simple Icons, CC0, filled with the text color).
+    .speaker-social svg {
+        width: 1em;
+        height: 1em;
+        margin-right: 0.2em;
+        vertical-align: -0.12em;
+        fill: currentColor;
+    }
+
+    .speaker-company-logo {
+        max-width: 160px;
+        display: block;
+        margin: 2em auto 0;
+    }
+
+    // Meme slide: the GIF alone, centered, no title nor text.
+    .meme-slide img,
+    .meme-img {
+        display: block;
+        max-width: 90%;
+        margin: 0 auto;
+        border: none;
+        border-radius: 8px;
+        box-shadow: none;
+    }
+
+    .meme-slide img {
+        max-height: 520px;
+    }
+
+    // Meme under a slide title (e.g. "Questions?", "Thank you!").
+    .meme-img {
+        max-height: 300px;
+    }
+
+    // Source line at the bottom of a slide.
+    .slide-source {
+        color: var(--fm-muted);
+        font-size: 0.5em;
+        margin-top: 1em;
+    }
+
+    // Highlighted quote (e.g. prologue: symfony.com blog, Bernhard Schussek's motto).
+    blockquote.quote {
+        width: 80%;
+        margin: 1em auto;
+        padding: 0.4em 0 0.4em 1em;
+        border-left: 4px solid var(--fm-arcane);
+        box-shadow: none;
+        background: none;
+        font-size: 0.9em;
+        font-style: italic;
+        text-align: left;
+        color: var(--fm-text);
+
+        // Attribution under the quote (03-official-magic, 05-motto): author,
+        // then the date in gold small caps.
+        .quote-author {
+            display: block;
+            margin-top: 0.8em;
+            font-size: 0.55em;
+            font-style: normal;
+            font-weight: 700;
+            color: var(--fm-arcane-dark);
+        }
+
+        .quote-date {
+            margin-left: 0.6em;
+            padding-left: 0.6em;
+            border-left: 2px solid var(--fm-border);
+            color: var(--fm-gold);
+            font-weight: 600;
+            font-variant: small-caps;
+            letter-spacing: 0.05em;
+        }
+    }
+
+    // Lead sentence above the main content of a slide.
+    .slide-lead {
+        color: var(--fm-muted);
+        font-size: 0.75em;
+        margin-bottom: 1em;
+    }
+
+    // Prologue thesis: the punchline under the title.
+    .thesis-line {
+        font-size: 1.1em;
+        margin-top: 0.8em;
+    }
+
+    // Age I "Seeds already planted": sfForm feature → what it became in 2.0.
+    .seed {
+        font-size: 0.75em;
+        margin: 0.6em 0;
+
+        .seed-arrow {
+            margin: 0 0.5em;
+            color: var(--fm-gold);
+            font-weight: 700;
+        }
+    }
+
+    // Age I "Anatomy of a 2.0 form": rows of rune cards (Build / Data / Life & view).
+    .anatomy {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4em;
+        width: 95%;
+        margin: 0.6em auto 0;
+    }
+
+    .anatomy-row {
+        display: flex;
+        gap: 0.4em;
+        align-items: stretch;
+    }
+
+    .anatomy-row-label {
+        flex: 0 0 5.5em;
+        align-self: center;
+        text-align: right;
+        padding-right: 0.4em;
+        color: var(--fm-muted);
+        font-size: 0.45em;
+        font-variant: small-caps;
+        letter-spacing: 0.05em;
+    }
+
+    .rune-card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.3em;
+        padding: 0.5em 0.7em;
+        border-left: 4px solid var(--fm-arcane);
+        border-radius: 0 8px 8px 0;
+        background: var(--fm-arcane-soft);
+        text-align: left;
+        font-size: 0.5em;
+
+        strong {
+            color: var(--fm-arcane-dark);
+        }
+
+        code {
+            color: var(--fm-gold);
+            font-size: 0.85em;
+        }
+
+        &.wide {
+            flex: 2;
+        }
+    }
+
+    // The 3 data layers inside the "Data transformers" card.
+    .data-chain {
+        display: flex;
+        align-items: center;
+        gap: 0.4em;
+
+        span {
+            padding: 0.1em 0.5em;
+            border: 1px solid var(--fm-arcane);
+            border-radius: 4px;
+            background: var(--fm-surface);
+        }
+
+        i {
+            font-style: normal;
+            color: var(--fm-gold);
+            font-weight: 700;
+        }
+    }
+
+    // Age II "2.1, the first reform": groups of "old → new" rows, label on the left, one fragment per group.
+    .changes {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7em;
+        width: 98%;
+        margin: 0.6em auto 0;
+    }
+
+    .change-group {
+        display: grid;
+        grid-template-columns: 5em 1fr;
+        align-items: center;
+        gap: 0.6em;
+        padding-left: 0.6em;
+        border-left: 4px solid var(--fm-arcane);
+        border-radius: 0 8px 8px 0;
+        background: var(--fm-arcane-soft);
+        text-align: left;
+    }
+
+    .change-label {
+        padding: 0.5em 0;
+        color: var(--fm-arcane-dark);
+        font-size: 0.5em;
+        font-weight: 700;
+    }
+
+    .change-rows {
+        padding: 0.4em 0;
+    }
+
+    .change-row {
+        display: grid;
+        grid-template-columns: 1fr 1.5em 1fr;
+        align-items: baseline;
+        gap: 0.3em;
+        margin: 0.15em 0;
+        font-size: 0.55em;
+    }
+
+    .change-old {
+        text-align: right;
+        color: var(--fm-muted);
+
+        code {
+            color: var(--fm-muted);
+        }
+    }
+
+    .change-arrow {
+        text-align: center;
+        color: var(--fm-gold);
+        font-weight: 700;
+    }
+
+    .change-new {
+        font-weight: 700;
+
+        code {
+            color: var(--fm-arcane-dark);
+            font-weight: 700;
+        }
+    }
+
+    // Version pills, one per version (Age III "choices_as_values" and "4.x, polishing the runes"; spans may be fragments).
+    .timeline {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.4em;
+        width: 90%;
+        margin: 0.8em auto 0;
+
+        span {
+            padding: 0.3em 0.7em;
+            border: 1px solid var(--fm-border);
+            border-radius: 999px;
+            background: var(--fm-surface);
+            font-size: 0.5em;
+        }
+
+        b {
+            margin-right: 0.4em;
+            color: var(--fm-gold);
+        }
+    }
+
+    // "Still here" split slides (end of each deep dive): 2.0 on a sepia scroll, 8.2 on the right, gold stamp.
+    .still-here {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6em;
+        width: 98%;
+        margin: 0 auto;
+        text-align: left;
+
+        .era-label {
+            margin: 0 0 0.3em;
+            color: var(--fm-arcane-dark);
+            font-size: 0.5em;
+            font-weight: 700;
+        }
+
+        pre.code-block {
+            width: 100%;
+            margin: 0;
+            font-size: 0.36em;
+        }
+
+        .era.ancient {
+            .era-label {
+                color: var(--fm-gold);
+            }
+
+            pre.code-block,
+            pre.code-block code {
+                border-color: var(--fm-scroll-border);
+                background: var(--fm-scroll);
+            }
+        }
+    }
+
+    .still-here-stamp {
+        width: fit-content;
+        margin: 0.6em auto 0;
+        padding: 0.15em 0.7em;
+        border: 3px solid var(--fm-gold);
+        border-radius: 6px;
+        color: var(--fm-gold);
+        font-size: 0.8em;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        transform: rotate(-4deg);
+    }
+
+    // Context "Parents above, extensions in front": 8.2 type tree (nested ul), top-down connectors, nodes revealed level by level.
+    .type-tree {
+        --tree-gap: 1.2em;
+        --tree-line: 2px solid var(--fm-arcane);
+        font-size: 0.5em;
+
+        &,
+        ul {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        ul {
+            padding-top: var(--tree-gap);
+
+            // Vertical line from the parent node down to the children bar.
+            &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 50%;
+                height: var(--tree-gap);
+                border-left: var(--tree-line);
+            }
+        }
+
+        li {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3em;
+            margin: 0;
+            padding: var(--tree-gap) 0.4em 0;
+
+            // Each child draws half of the horizontal bar on both sides, plus its own vertical line.
+            &::before,
+            &::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                width: 50%;
+                height: var(--tree-gap);
+                border-top: var(--tree-line);
+            }
+
+            &::before {
+                right: 50%;
+            }
+
+            &::after {
+                left: 50%;
+                border-left: var(--tree-line);
+            }
+
+            &:first-child::before,
+            &:last-child::after {
+                border-top: 0 none;
+            }
+
+            // No `border-right` on the last child's ::before: its ::after already draws the vertical line (it was doubled).
+            &:only-child::before {
+                border: 0 none;
+            }
+
+            // A branch revealed later (li.fragment): until it shows, its left sibling's bar stops at its own line.
+            &:has(+ li.fragment:not(.visible))::after {
+                border-top: 0 none;
+            }
+        }
+
+        // The root has no incoming line.
+        > li {
+            padding-top: 0;
+
+            &::before,
+            &::after {
+                display: none;
+            }
+        }
+    }
+
+    .type-node {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0.3em 0.8em;
+        border: 2px solid var(--fm-arcane);
+        border-radius: 8px;
+        background: var(--fm-arcane-soft);
+        color: var(--fm-arcane-dark);
+        font-family: var(--r-code-font);
+        font-weight: 700;
+        white-space: nowrap;
+        transition: all 0.3s ease;
+
+        small {
+            color: var(--fm-muted);
+            font-family: var(--r-main-font);
+            font-size: 0.65em;
+            font-weight: 400;
+        }
+
+        // The dev's own type.
+        &.is-yours {
+            border-style: dashed;
+            background: var(--fm-surface);
+        }
+
+        // The root of every type.
+        &.is-root {
+            border-color: var(--fm-gold);
+
+            small {
+                color: var(--fm-gold);
+            }
+        }
+    }
+
+    // Context "Parents above, extensions in front": the type tree turns in 3D (assets/scripts/type-tree-3d.ts animates
+    // `.type-scene` on the `.type-tilt` fragment) and type extensions appear as layers in front of their type, linked by a beam along Z.
+    .type-stage {
+        --ext-depth: 180px;
+        position: relative;
+        perspective: 1400px;
+    }
+
+    .type-scene,
+    .type-scene .type-tree,
+    .type-scene .type-tree ul,
+    .type-scene .type-tree li,
+    .type-anchor {
+        transform-style: preserve-3d;
+    }
+
+    // reveal's `will-change: opacity` on fragments would flatten the 3D tree.
+    .slides section .type-scene .fragment {
+        will-change: auto;
+    }
+
+    // Empty fragment: only a step for the tilt.
+    .type-tilt {
+        position: absolute;
+    }
+
+    .type-anchor {
+        position: relative;
+        display: inline-flex;
+    }
+
+    .slides section .type-ext.fragment {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0.3em 0.8em;
+        border: 2px solid var(--fm-gold);
+        border-radius: 8px;
+        background: var(--fm-surface);
+        color: var(--fm-gold);
+        font-family: var(--r-code-font);
+        font-size: 1.1em;
+        font-weight: 700;
+        white-space: nowrap;
+        transform: translate(-50%, -50%) translateZ(0);
+        transform-style: preserve-3d;
+        transition: opacity 0.4s ease, transform 0.8s ease;
+
+        &.visible {
+            transform: translate(-50%, -50%) translateZ(calc(var(--z, 1) * var(--ext-depth)));
+        }
+
+        // Beam along Z, from the extension back to its type.
+        &::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: calc(var(--z, 1) * var(--ext-depth));
+            border-top: 2px dashed var(--fm-gold);
+            transform-origin: 0 0;
+            transform: rotateY(90deg);
+        }
+
+        small {
+            color: var(--fm-muted);
+            font-family: var(--r-main-font);
+            font-size: 0.75em;
+            font-weight: 400;
+        }
+
+        // The dev's own extension.
+        &.is-yours {
+            border-style: dashed;
+        }
+    }
+
+    // Life & view "Form themes: the parts of a field" (07-life-view/06-theme-parts): a field drawn as a wireframe
+    // (after the schema of the Symfony docs), with a callout per part (`.fp-call`) linked to it by a line ending with a dot.
+    .field-parts {
+        --fp-gap: 1.5em;     // callout → its part
+        --fp-pad: 1.4em;     // horizontal padding of the row
+        width: 46%;
+        margin: 1em auto 0;
+        font-size: 0.5em;
+        text-align: left;
+    }
+
+    .fp-row {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5em;
+        padding: 1em var(--fp-pad);
+        border: 2px solid var(--fm-arcane);
+        border-radius: 8px;
+        background: var(--fm-surface);
+    }
+
+    .fp-part {
+        position: relative;
+    }
+
+    .fp-label {
+        color: var(--fm-text);
+        font-weight: 700;
+    }
+
+    .fp-errors {
+        color: var(--fm-alert);
+
+        b {
+            padding: 0.1em 0.4em;
+            border-radius: 4px;
+            background: var(--fm-alert);
+            color: var(--fm-surface);
+            font-size: 0.7em;
+            text-transform: uppercase;
+            vertical-align: middle;
+        }
+    }
+
+    .fp-widget {
+        height: 1.8em;
+        border: 2px solid var(--fm-muted);
+        border-radius: 6px;
+        background: var(--fm-arcane-soft);
+    }
+
+    // No font-size change on the parts: the callouts inside them use em for their gaps.
+    .fp-help {
+        color: var(--fm-muted);
+        font-style: italic;
+    }
+
+    .fp-call {
+        --fp-line: var(--fp-gap);
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--fm-arcane-dark);
+        font-family: var(--r-code-font);
+        font-style: normal;
+        font-weight: 700;
+        white-space: nowrap;
+
+        // The line, then the dot on the part.
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+        }
+
+        &::before {
+            width: var(--fp-line);
+            border-top: 2px solid var(--fm-arcane);
+        }
+
+        &::after {
+            width: 0.5em;
+            height: 0.5em;
+            margin-top: calc(-0.25em + 1px);
+            border-radius: 50%;
+            background: var(--fm-arcane);
+        }
+
+        &.is-left {
+            right: calc(100% + var(--fp-gap));
+
+            &::before { left: 100%; }
+            &::after { left: calc(100% + var(--fp-line) - 0.25em); }
+        }
+
+        &.is-right {
+            left: calc(100% + var(--fp-gap));
+
+            &::before { right: 100%; }
+            &::after { right: calc(100% + var(--fp-line) - 0.25em); }
+        }
+
+        // form_row() points at the frame, near its top.
+        &.is-row {
+            top: 1.2em;
+        }
+    }
+
+    // Right callouts line up: the widget's line also crosses the row padding.
+    .fp-widget > .fp-call.is-right {
+        --fp-line: calc(var(--fp-gap) + var(--fp-pad));
+        left: calc(100% + var(--fp-gap) + var(--fp-pad));
+    }
+
+    // The part a slide is about (07-life-view/09-help: the help), in gold, with its callout.
+    .fp-part.is-accent {
+        color: var(--fm-gold);
+    }
+
+    .fp-call.is-accent {
+        color: var(--fm-gold);
+
+        &::before {
+            border-top-color: var(--fm-gold);
+        }
+
+        &::after {
+            background: var(--fm-gold);
+        }
+    }
+
+    .fp-naming {
+        margin-top: 1.2em;
+    }
+
+    // "Since" badge (assets/scripts/since-badge.ts): bottom-center gold pill on tip slides (`data-since` on the section).
+    .since-badge {
+        position: absolute;
+        left: 50%;
+        bottom: 16px;
+        z-index: 30;
+        padding: 4px 14px;
+        border: 1px solid var(--fm-gold);
+        border-radius: 999px;
+        background: var(--fm-gold);
+        color: #FFFFFF;
+        font-size: 16px;
+        font-weight: 700;
+        transform: translateX(-50%);
+        transition: opacity 0.3s ease;
+
+        &.is-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+    }
+
+    // A wrapper around code blocks (e.g. nested fragments, or several blocks shown together) in an r-stack shrinks
+    // to its content (r-stack's `margin: auto`): keep the full width so the code blocks get their usual 90%
+    // (and the field-parts schema its 46%, 07-life-view/09-help).
+    .r-stack > :has(pre.code-block),
+    .r-stack > :has(.field-parts) {
+        width: 100%;
+    }
+
+    // Code block, light theme (github.css).
+    pre.code-block {
+        width: 90%;
+        margin: 0.8em auto;
+        font-size: 0.38em;
+        box-shadow: none;
+        border: 1px solid var(--fm-border);
+        border-radius: 8px;
+        background: var(--fm-surface);
+
+        // Long code scrolls inside the block: reveal's highlight plugin then scrolls each
+        // `data-line-numbers` step to its highlighted lines (it only does so when the code overflows).
+        code {
+            max-height: 460px;
+            overflow-y: auto;
+            scrollbar-width: none;
+            padding: 0.8em 1em;
+            background: var(--fm-surface);
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+        }
+    }
+
+    // Compact variant: one line of code in a card (e.g. a package name).
+    pre.code-block.compact {
+        width: fit-content;
+        max-width: 100%;
+        margin: 0.3em auto 0;
+        font-size: 0.32em;
+        border-radius: 6px;
+
+        code {
+            padding: 0.3em 0.8em;
+        }
+    }
+
+    // Slide number at the bottom-left, clearly visible (above the progress bar).
+    .slide-number {
+        left: 16px;
+        right: auto;
+        bottom: 16px;
+        padding: 6px 12px;
+        border-radius: 6px;
+        background-color: var(--fm-arcane);
+        color: #FFFFFF;
+        font-family: inherit;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .slide-number-delimiter {
+        margin: 0 4px;
+        opacity: 0.7;
+    }
+
+    // Slightly thicker progress bar.
+    .progress {
+        height: 6px;
+        color: var(--fm-arcane);
+    }
+
+    // Navigation arrows in the arcane purple (reveal's default is the theme link blue).
+    .controls {
+        color: var(--fm-arcane);
+    }
+
+    section.dark-transition {
+        h1, h2, h3, p {
+            color: var(--fm-dark-text);
+        }
+
+        .eyebrow {
+            color: var(--fm-dark-eyebrow);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.9em;
+        }
+
+        // "Thank you!" slide: name and handle under the title.
+        .thanks-speaker {
+            color: var(--fm-dark-eyebrow);
+            font-size: 0.7em;
+        }
+
+        // "Thank you" slide (11-conclusion/02-thanks): QR code to the slides, the meme, QR code to the demo code.
+        .thanks-grid {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1em;
+            margin: 0.6em 0;
+
+            .meme-img {
+                max-height: 220px;
+                margin: 0;
+            }
+        }
+
+        .qr-card {
+            text-align: center;
+
+            .eyebrow {
+                margin: 0.4em 0 0;
+                font-size: 0.6em;
+            }
+        }
+
+        // The QR code has its own white background and quiet zone: no frame.
+        .share-qr {
+            display: block;
+            width: 200px;
+            height: 200px;
+            margin: 0;
+            border: none;
+            box-shadow: none;
+            background: none;
+        }
+
+        // Event logo (title slide), laid directly on the dark background:
+        // the SymfonyCon logo text is white.
+        .event-logo {
+            display: block;
+            width: fit-content;
+            margin: 1.5em 30px 0 auto;
+
+            img {
+                display: block;
+                height: 100px;
+                margin: 0;
+            }
+        }
+    }
+}
+
+// Dark slides (title, transitions): purple on #1E1B3A is unreadable, switch the
+// navigation chrome to gold. Reveal adds `has-dark-background` on `.reveal`.
+.reveal.has-dark-background {
+    .controls,
+    .progress {
+        color: var(--fm-dark-eyebrow);
+    }
+
+    .slide-number {
+        background-color: var(--fm-dark-eyebrow);
+        color: var(--fm-dark-bg);
+    }
+}
+
+figcaption {
+    font-size: 0.4em;
+}
+
+// Dev bar (assets/scripts/dev-bar.ts), toggled with Shift+D: WebProfiler-like toolbar at the top.
+// Exception to the "everything in .reveal" rule: it lives in <body>, outside the scaled deck,
+// and uses its own --dev-* colors (not part of the deck palette).
+.dev-bar {
+    --dev-height: 36px;
+    --dev-bg: #222222;
+    --dev-border: #444444;
+    --dev-text: #F5F5F5;
+    --dev-dim: #AAAAAA;
+    --dev-ok: #4F805D;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: stretch;
+    height: var(--dev-height);
+    background: var(--dev-bg);
+    color: var(--dev-text);
+    font: 12px/1 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+    &[hidden] {
+        display: none;
+    }
+
+    .dev-bar-brand {
+        display: flex;
+        align-items: center;
+        padding: 0 14px;
+        background: var(--dev-ok);
+        font-weight: 700;
+        letter-spacing: 0.05em;
+    }
+
+    .dev-bar-block {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 14px;
+        border-right: 1px solid var(--dev-border);
+        white-space: nowrap;
+    }
+
+    .dev-bar-label {
+        color: var(--dev-dim);
+    }
+
+    .dev-bar-value {
+        font-weight: 700;
+    }
+
+    .dev-bar-mono {
+        font-family: Menlo, Consolas, monospace;
+        font-weight: 400;
+    }
+
+    .dev-bar-dim {
+        color: var(--dev-dim);
+        font-weight: 400;
+    }
+
+    // Theme block: the theme name is a button that switches to the next theme
+    .dev-bar-switch {
+        padding: 3px 6px;
+        border: 1px solid var(--dev-border);
+        border-radius: 3px;
+        background: transparent;
+        color: var(--dev-text);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+
+        &:hover {
+            background: var(--dev-border);
+        }
+    }
+
+    // Template path + copy button
+    .dev-bar-template {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .dev-bar-copy {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px;
+        border: 0;
+        border-radius: 3px;
+        background: transparent;
+        color: var(--dev-dim);
+        cursor: pointer;
+
+        &:hover {
+            background: var(--dev-border);
+            color: var(--dev-text);
+        }
+
+        &.is-copied {
+            color: #6FCF97;
+        }
+    }
+}
+
+// Dev mode: push the deck down by the bar height so the bar never covers a slide.
+html.dev-mode .reveal {
+    height: calc(100% - 36px);
+    margin-top: 36px;
+}
+
+@media print {
+    .dev-bar {
+        display: none;
+    }
+}

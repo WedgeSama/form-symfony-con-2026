@@ -1,0 +1,89 @@
+<section data-since="7.3">
+    <h3>A character counter</h3>
+
+    <p class="slide-lead">Type extension, nested options and theme, all together</p>
+
+    <div class="r-stack">
+        <div class="fragment" data-fragment-index="1">
+        <pre class="code-block fragment fade-out" data-fragment-index="8"><code class="language-php" data-trim data-line-numbers="|3-6|8-19|21-32" data-fragment-index="2">
+final class CharacterCounterExtension extends AbstractTypeExtension
+{
+    public static function getExtendedTypes(): iterable
+    {
+        yield TextType::class;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefault('counter', true);
+        $resolver->setOptions('counter_options', function (OptionsResolver $counter): void {
+            $counter->setDefaults([
+                'min' => null,
+                'max' => null,
+            ]);
+            $counter->setAllowedTypes('min', ['null', 'int']);
+            $counter->setAllowedTypes('max', ['null', 'int']);
+        });
+    }
+
+    public function buildView(FormView $view, FormInterface $form, array $options): void
+    {
+        if ($options['counter']) {
+            ['min' => $min, 'max' => $max] = $options['counter_options'];
+            $view->vars['attr'] += [
+                'minlength' => $min,
+                'maxlength' => $max,
+            ];
+            $view->vars['counter'] = true;
+            $view->vars['counter_max'] = $max;
+        }
+    }
+}
+        </code></pre>
+        </div>
+
+        <div class="fragment" data-fragment-index="8">
+        <pre class="code-block fragment fade-out" data-fragment-index="12"><code class="language-twig" data-trim data-fragment-index="9">
+{% verbatim %}
+{% block form_widget_simple %}
+    {%- if counter|default -%}
+        &lt;div data-controller="character-counter"&gt;
+            {{- parent() -}}
+            &lt;span data-character-counter-target="current"&gt;0&lt;/span&gt;/{{ counter_max }}
+        &lt;/div&gt;
+    {%- else -%}
+        {{- parent() -}}
+    {%- endif -%}
+{% endblock %}
+{% endverbatim %}
+        </code></pre>
+        </div>
+
+        <div class="fragment" data-fragment-index="12">
+        <pre class="code-block fragment" data-fragment-index="12"><code class="language-php" data-trim data-line-numbers="|6-11|12-16|17-19" data-fragment-index="13">
+final class CounterExampleType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('title', TextType::class, [
+                'counter_options' => [
+                    'min' => 10,
+                    'max' => 60,
+                ],
+            ])
+            ->add('summary', TextareaType::class, [
+                'counter_options' => [
+                    'max' => 200,
+                ],
+            ])
+            ->add('free', TextType::class, [
+                'counter' => false,
+            ])
+        ;
+    }
+}
+        </code></pre>
+    </div>
+    </div>
+</section>

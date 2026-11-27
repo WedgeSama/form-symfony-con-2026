@@ -1,0 +1,110 @@
+<section data-since="2.0">
+    <h3>DataTransformer</h3>
+
+    <div class="r-stack">
+        <div class="fragment" data-fragment-index="1">
+            <div class="fragment fade-out" data-fragment-index="4">
+                <pre class="code-block"><code class="language-php" data-trim data-fragment-index="2">
+#[ORM\Entity]
+class Contact
+{
+    #[ORM\Column(length: 20, nullable: true)]
+    private ?string $phone = null;
+}
+                </code></pre>
+
+                <pre class="code-block"><code class="language-php" data-trim data-fragment-index="3">
+final class ContactType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder->add('phone', PhoneType::class);
+    }
+}
+                </code></pre>
+            </div>
+        </div>
+
+        <div class="fragment" data-fragment-index="4">
+        <pre class="code-block fragment fade-out" data-fragment-index="10"><code class="language-php" data-trim data-line-numbers="|3-15|17-27" data-fragment-index="5">
+final class PhoneType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('country', ChoiceType::class, [
+                'choices' => $this->getCountryChoices(),
+            ])
+            ->add('number', TelType::class)
+            ->addModelTransformer(new PhoneNumberTransformer(
+                $this->phoneNumberUtil,
+                $options['default_region'],
+            ))
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'default_region' => 'FR',
+            'empty_data' => static fn (): array => [
+                'country' => null,
+                'number' => null,
+            ],
+        ]);
+        $resolver->setAllowedTypes('default_region', 'string');
+    }
+}
+        </code></pre>
+        </div>
+
+        <div class="fragment" data-fragment-index="10">
+        <pre class="code-block fragment" data-fragment-index="10"><code class="language-php" data-trim data-line-numbers="|9-22|24-38" data-fragment-index="11">
+final class PhoneNumberTransformer implements DataTransformerInterface
+{
+    public function __construct(
+        private readonly PhoneNumberUtil $phoneNumberUtil,
+        private readonly string $defaultRegion,
+    ) {
+    }
+
+    // Model "+33699663322" → form ['country' => 'FR', 'number' => '699663322']
+    public function transform(mixed $value): array
+    {
+        if (null === $value) {
+            return ['country' => $this->defaultRegion, 'number' => null];
+        }
+
+        $number = $this->phoneNumberUtil->parse($value);
+
+        return [
+            'country' => $this->phoneNumberUtil->getRegionCodeForNumber($number),
+            'number' => $this->phoneNumberUtil->getNationalSignificantNumber($number),
+        ];
+    }
+
+    // Form ['country' => 'FR', 'number' => '06 99 66 33 22'] → model "+33699663322"
+    public function reverseTransform(mixed $value): ?string
+    {
+        if (null === $value['number']) {
+            return null;
+        }
+
+        try {
+            $number = $this->phoneNumberUtil->parse($value['number'], $value['country']);
+        } catch (NumberParseException $e) {
+            throw new TransformationFailedException($e->getMessage(), 0, $e);
+        }
+
+        return $this->phoneNumberUtil->format($number, PhoneNumberFormat::E164);
+    }
+}
+        </code></pre>
+
+        <p class="slide-source">
+            Phone numbers:
+            <a href="https://github.com/giggsey/libphonenumber-for-php" target="_blank">giggsey/libphonenumber-for-php - GitHub</a>
+        </p>
+    </div>
+    </div>
+</section>

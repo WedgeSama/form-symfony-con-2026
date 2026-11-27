@@ -1,0 +1,89 @@
+<section data-since="2.0">
+    <h3>
+        Type Guesser
+    </h3>
+
+    <p class="slide-lead">
+        Without it
+    </p>
+
+    <div class="r-stack">
+        <div class="fragment" data-fragment-index="1">
+        <pre class="code-block fragment fade-out" data-fragment-index="3"><code class="language-php" data-trim data-fragment-index="2">
+#[ORM\Entity]
+class Event
+{
+    #[ORM\Id, ORM\GeneratedValue, ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 255)]
+    #[Assert\NotBlank]
+    private ?string $title = null;
+
+    #[ORM\Embedded(class: DateTimeWindow::class)]
+    #[Assert\Valid]
+    private DateTimeWindow $occurAt;
+}
+        </code></pre>
+        </div>
+
+        <div class="fragment" data-fragment-index="3">
+        <pre class="code-block fragment fade-out" data-fragment-index="6"><code class="language-php" data-trim data-fragment-index="4">
+#[ORM\Embeddable]
+class DateTimeWindow
+{
+    #[ORM\Column]
+    #[Assert\NotNull]
+    private ?\DateTimeImmutable $start = null;
+
+    #[ORM\Column]
+    #[Assert\NotNull]
+    #[Assert\GreaterThan(propertyPath: 'start', message: 'The end must be after the start.')]
+    private ?\DateTimeImmutable $end = null;
+}
+        </code></pre>
+        </div>
+
+        <div class="fragment" data-fragment-index="6">
+        <pre class="code-block fragment fade-out" data-fragment-index="10"><code class="language-php" data-trim data-line-numbers="|3-9|11-16" data-fragment-index="7">
+final class DateTimeWindowType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('start')
+            ->add('end')
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => DateTimeWindow::class,
+        ]);
+    }
+}
+        </code></pre>
+        </div>
+
+        <pre class="code-block fragment" data-fragment-index="10"><code class="language-php" data-trim data-line-numbers="|3-9|11-16" data-fragment-index="11">
+final class EventType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('title')
+            ->add('occurAt', DateTimeWindowType::class)
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => Event::class,
+        ]);
+    }
+}
+        </code></pre>
+    </div>
+</section>

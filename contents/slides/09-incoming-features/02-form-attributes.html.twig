@@ -1,0 +1,32 @@
+<section data-since="8.2">
+    <h3>A form from attributes</h3>
+
+    <p class="slide-lead">No form type class</p>
+
+    <pre class="code-block fragment"><code class="language-php" data-trim>
+use Symfony\Component\Form\Attribute\AsFormType;
+use Symfony\Component\Form\Attribute\FormField;
+
+#[AsFormType]
+final class Registration
+{
+    #[FormField]
+    #[Assert\NotBlank]
+    public ?string $name = null;
+
+    #[FormField(EmailType::class, ['help' => 'We send the confirmation to this address'])]
+    #[Assert\Email]
+    public ?string $email = null;
+
+    #[FormField(options: ['label' => 'Number of seats'])]
+    public int $seats = 1;
+
+    #[FormField]
+    public Plan $plan = Plan::Free;
+}
+    </code></pre>
+
+    <pre class="code-block compact fragment"><code class="language-php" data-trim>
+$form = $this->createForm(Registration::class, new Registration());
+    </code></pre>
+</section>

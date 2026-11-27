@@ -1,0 +1,30 @@
+<section data-since="2.1">
+    <h3>Defaults that depend on other options</h3>
+
+    <p class="slide-lead fragment"><code>ChoiceType</code></p>
+
+    <pre class="code-block fragment"><code class="language-php" data-trim>
+$resolver->setDefaults([
+    'expanded' => false,
+    'multiple' => false,
+    'compound' => fn (Options $options) => $options['expanded'],
+    'empty_data' => static function (Options $options) {
+        if ($options['expanded'] && !$options['multiple']) {
+            return null;
+        }
+
+        return $options['multiple'] ? [] : '';
+    },
+]);
+    </code></pre>
+
+    <pre class="code-block compact fragment"><code class="language-php" data-trim>
+$builder->add('tags', ChoiceType::class, ['expanded' => true, 'multiple' => true]);
+// compound: true, empty_data: []
+    </code></pre>
+
+    <pre class="code-block compact fragment"><code class="language-php" data-trim>
+$builder->add('tags', ChoiceType::class, ['expanded' => false, 'multiple' => false]);
+// compound: false, empty_data: ''
+    </code></pre>
+</section>

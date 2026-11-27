@@ -1,0 +1,82 @@
+// Astral codex code highlighting: "ink on paper" (highlight.js classes), loaded under html.theme-astral-codex.
+// One distinct ink per role, all ≥ 4.5:1 on the paper (#FBF5E6) and the 2.0 scroll (#F1E3C4):
+// crimson keywords, lapis names, malachite strings, amber variables, magenta numbers, verdigris literals, sepia comments.
+.hljs {
+    color: #2A1E14;
+    background: transparent;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-doctag,
+.hljs-template-tag {
+    color: #B8241A;
+    font-weight: 700;
+}
+
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.function_,
+.hljs-type,
+.hljs-name,
+.hljs-selector-class,
+.hljs-section {
+    color: #3F37C9;
+    font-weight: 700;
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-symbol,
+.hljs-template-variable {
+    color: #0A6F45;
+}
+
+.hljs-variable,
+.hljs-params,
+.hljs-property,
+.hljs-attr,
+.hljs-attribute {
+    color: #9E4F00;
+}
+
+.hljs-number,
+.hljs-meta {
+    color: #A61E78;
+}
+
+.hljs-literal,
+.hljs-built_in {
+    color: #006A76;
+    font-weight: 700;
+}
+
+.hljs-comment,
+.hljs-quote {
+    color: #715F47;
+    font-style: italic;
+}
+
+.hljs-operator,
+.hljs-punctuation,
+.hljs-subst {
+    color: #2A1E14;
+}
+
+.hljs-deletion {
+    color: #B8241A;
+    background: rgba(184, 36, 26, 0.08);
+}
+
+.hljs-addition {
+    color: #0A6F45;
+    background: rgba(10, 111, 69, 0.08);
+}
+
+.hljs-emphasis {
+    font-style: italic;
+}
+
+.hljs-strong {
+    font-weight: 700;
+}

@@ -1,0 +1,27 @@
+<section data-since="2.1">
+    <h3>Defaults, with constraints</h3>
+
+    <p class="slide-lead fragment"><code>MoneyType</code></p>
+
+    <pre class="code-block fragment"><code class="language-php" data-trim>
+public function configureOptions(OptionsResolver $resolver): void
+{
+    $resolver->setDefaults([
+        'scale' => 2,
+        'currency' => 'EUR',
+        'divisor' => 1,
+        'input' => 'float',
+    ]);
+
+    $resolver->setAllowedTypes('scale', 'int');
+    $resolver->setAllowedValues('input', ['float', 'integer', 'string']);
+}
+    </code></pre>
+
+    <pre class="code-block compact fragment"><code class="language-php" data-trim>
+$builder->add('price', MoneyType::class, [
+    'scale' => '2',
+]);
+// InvalidOptionsException on scale: string instead of int
+    </code></pre>
+</section>

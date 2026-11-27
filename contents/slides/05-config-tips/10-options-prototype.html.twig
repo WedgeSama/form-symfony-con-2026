@@ -1,0 +1,24 @@
+<section data-since="5.3">
+    <h3>A list of nested options</h3>
+
+    <p class="slide-lead">Example: the map's tile <code>layers</code></p>
+
+    <pre class="code-block fragment"><code class="language-php" data-trim>
+$resolver->setOptions('layers', function (OptionsResolver $layer): void {
+    $layer->setPrototype(true);
+    $layer->setRequired(['url']);
+    $layer->setDefaults(['attribution' => null, 'max_zoom' => 19]);
+    $layer->setAllowedTypes('max_zoom', 'int');
+});
+    </code></pre>
+
+    <pre class="code-block compact fragment"><code class="language-php" data-trim>
+$builder->add('venue', MapType::class, [
+    'layers' => [
+        ['url' => 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', 'attribution' => '© OpenStreetMap'],
+        ['max_zoom' => 17],
+    ],
+]);
+// MissingOptionsException: The required option "layers[1][url]" is missing.
+    </code></pre>
+</section>

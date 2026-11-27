@@ -1,0 +1,498 @@
+@use 'sass:meta';
+@use 'sass:list';
+@use 'sass:string';
+
+// Astral codex theme (Shift+T to switch): an illuminated grimoire under the stars.
+// Content slides = a parchment page in an art-nouveau gold frame (iron-gall ink, rubric red, gold leaf).
+// Title and transition slides = the night sky (stars, gold constellations, a slowly turning celestial ring).
+// Ornaments are inline SVG data URIs, textures are SVG noise: no image file to load.
+
+// Colors used inside the SVG ornaments (CSS variables cannot reach into a data URI)
+$gold: #9A6B12;
+$gold-bright: #E8B94A;
+$star: #FFF6DC;
+
+@function str-replace($string, $search, $replace: '') {
+    $index: string.index($string, $search);
+
+    @if $index {
+        @return string.slice($string, 1, $index - 1) + $replace
+            + str-replace(string.slice($string, $index + string.length($search)), $search, $replace);
+    }
+
+    @return $string;
+}
+
+// Inline SVG as a background image (`%` first, then the characters a data URI cannot hold)
+@function svg-url($svg) {
+    $svg: str-replace($svg, '%', '%25');
+    $svg: str-replace($svg, '#', '%23');
+    $svg: str-replace($svg, '<', '%3C');
+    $svg: str-replace($svg, '>', '%3E');
+
+    @return url("data:image/svg+xml,#{$svg}");
+}
+
+// Paper grain and stains: SVG turbulence tinted in sepia
+@function noise($frequency, $octaves, $alpha, $size) {
+    @return svg-url("<svg xmlns='http://www.w3.org/2000/svg' width='#{$size}' height='#{$size}'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='#{$frequency}' numOctaves='#{$octaves}' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.24 0 0 0 0 0.08 0 0 0 #{$alpha} 0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>");
+}
+
+// Frame corner (top-left drawing, rotated for the other corners): double curved rule, vine, 4-point star
+@function corner($rotation) {
+    @return svg-url("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'><g transform='rotate(#{$rotation} 42 42)' fill='none' stroke='#{$gold}' stroke-linecap='round'><path d='M4 84V30Q4 4 30 4H84' stroke-width='1.6'/><path d='M10 84V36Q10 10 36 10H84' stroke-width='0.8'/><path d='M18 70C18 40 40 18 70 18' stroke-width='0.9'/><path d='M30 62C26 48 48 26 62 30' stroke-width='0.7'/><path d='M24 12L26.4 21.6L36 24L26.4 26.4L24 36L21.6 26.4L12 24L21.6 21.6Z' fill='#{$gold}' stroke='none'/><circle cx='46' cy='16' r='1.6' fill='#{$gold}' stroke='none'/><circle cx='16' cy='46' r='1.6' fill='#{$gold}' stroke='none'/><circle cx='54' cy='24' r='1' fill='#{$gold}' stroke='none'/><circle cx='24' cy='54' r='1' fill='#{$gold}' stroke='none'/></g></svg>");
+}
+
+// Small corner flourish for the cards (top-right drawing, rotated for bottom-right): bracket, curl and a star
+@function card-corner($rotation) {
+    @return svg-url("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><g transform='rotate(#{$rotation} 11 11)' fill='none' stroke='#{$gold}' stroke-linecap='round'><path d='M2 2H20V20' stroke-width='1.2'/><path d='M7 5.5H16.5V15' stroke-width='0.6'/></g><path d='M13 6L13.9 8.1L16 9L13.9 9.9L13 12L12.1 9.9L10 9L12.1 8.1Z' transform='rotate(#{$rotation} 11 11)' fill='#{$gold}'/></svg>");
+}
+
+// Divider under the slide titles: rules, diamonds and a central star
+$divider: svg-url("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20'><g fill='#{$gold}' stroke='#{$gold}'><path d='M10 10H122M178 10H290' stroke-width='1'/><path d='M40 13H118M182 13H260' stroke-width='0.5'/><path d='M126 10L131 6L136 10L131 14Z M164 10L169 6L174 10L169 14Z' stroke='none'/><path d='M150 0L152.6 7.4L160 10L152.6 12.6L150 20L147.4 12.6L140 10L147.4 7.4Z' stroke='none'/><circle cx='6' cy='10' r='1.6' stroke='none'/><circle cx='294' cy='10' r='1.6' stroke='none'/></g></svg>");
+
+// Constellations on the night sky (gold hairlines between stars)
+$constellation-a: svg-url("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'><g stroke='#{$gold-bright}' stroke-width='0.7' fill='none' opacity='0.7'><path d='M20 150L74 118L120 128L168 92L214 104L262 60L300 74'/><path d='M168 92L176 38L232 22'/></g><g fill='#{$star}'><circle cx='20' cy='150' r='1.8'/><circle cx='74' cy='118' r='2.4'/><circle cx='120' cy='128' r='1.6'/><circle cx='214' cy='104' r='1.8'/><circle cx='262' cy='60' r='2.2'/><circle cx='300' cy='74' r='1.5'/><circle cx='176' cy='38' r='1.6'/><circle cx='232' cy='22' r='2'/></g><path d='M168 84L170 90L176 92L170 94L168 100L166 94L160 92L166 90Z' fill='#{$gold-bright}'/></svg>");
+$constellation-b: svg-url("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 220'><g stroke='#{$gold-bright}' stroke-width='0.7' fill='none' opacity='0.7'><path d='M30 40L90 70L130 50L190 90L170 160L100 180L90 70'/><path d='M190 90L240 120'/></g><g fill='#{$star}'><circle cx='30' cy='40' r='1.6'/><circle cx='90' cy='70' r='2.2'/><circle cx='130' cy='50' r='1.8'/><circle cx='170' cy='160' r='1.6'/><circle cx='100' cy='180' r='2'/><circle cx='240' cy='120' r='1.5'/></g><path d='M190 82L192 88L198 90L192 92L190 98L188 92L182 90L188 88Z' fill='#{$gold-bright}'/></svg>");
+
+// Celestial ring behind the transition titles: graduated circles, ticks and 4 stars
+@function celestial-ring() {
+    $ticks: '';
+
+    @for $i from 0 to 72 {
+        $angle: $i * 5;
+        $length: 5;
+
+        @if $i % 6 == 0 {
+            $length: 10;
+        }
+
+        $ticks: $ticks + "<path d='M200 12V#{12 + $length}' transform='rotate(#{$angle} 200 200)'/>";
+    }
+
+    @return svg-url("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><g fill='none' stroke='#{$gold-bright}'><circle cx='200' cy='200' r='190' stroke-width='1'/><circle cx='200' cy='200' r='186' stroke-width='0.4'/><g stroke-width='0.6'>#{$ticks}</g><circle cx='200' cy='200' r='160' stroke-width='0.5' stroke-dasharray='2 7'/><circle cx='200' cy='200' r='128' stroke-width='0.6'/><path d='M200 40L200 360M40 200L360 200' stroke-width='0.3' stroke-dasharray='1 6'/></g><g fill='#{$gold-bright}'><path d='M200 28L203 37L212 40L203 43L200 52L197 43L188 40L197 37Z'/><path d='M200 348L203 357L212 360L203 363L200 372L197 363L188 360L197 357Z'/><path d='M28 200L37 197L40 188L43 197L52 200L43 203L40 212L37 203Z'/><path d='M348 200L357 197L360 188L363 197L372 200L363 203L360 212L357 203Z'/></g></svg>");
+}
+
+// A starfield tile: one radial gradient per star, `$stars` = list of (x y radius color)
+@function stars($stars) {
+    $layers: ();
+
+    @each $x, $y, $r, $color in $stars {
+        $layers: list.append($layers, radial-gradient(circle at #{$x}px #{$y}px, $color #{$r}px, transparent #{$r + 0.8}px), comma);
+    }
+
+    @return $layers;
+}
+
+$stars-small: stars((23 41 0.7 $star, 97 13 0.6 $star, 150 120 0.8 $star, 60 170 0.6 $star, 190 77 0.7 $star, 128 196 0.5 $star));
+$stars-big: stars((40 200 1.1 $gold-bright, 250 60 1.3 $star, 160 280 1 $star, 290 230 0.9 $gold-bright));
+
+// The same value repeated for each layer of a starfield (background-size/position/repeat lists)
+@function per-star($stars, $value) {
+    $values: ();
+
+    @for $i from 1 through list.length($stars) {
+        $values: list.append($values, $value, comma);
+    }
+
+    @return $values;
+}
+
+html.theme-astral-codex {
+    --fm-bg: #F2E8D0;            // parchment
+    --fm-surface: #FBF5E6;       // fresh paper (cards, code)
+    --fm-text: #2A1E14;          // iron-gall ink
+    --fm-muted: #6B5843;         // faded ink
+    --fm-border: #D8C49B;        // page edge, foxing
+
+    --fm-arcane: #2E2A6B;        // midnight indigo — the component, its internals
+    --fm-arcane-dark: #1A1640;
+    --fm-arcane-soft: #FAF3E3;   // background of nested blocks (paper)
+    --fm-gold: #805A0E;          // gold leaf on parchment — runes, "still here" (darker than the ornaments for text contrast)
+    --fm-alert: #9B2C1F;         // rubric red — deprecated, removed, illuminated initials
+    --fm-teal: #1F4D52;          // art-nouveau verdigris, secondary accent
+    --fm-scroll: #F1E3C4;        // 2.0 "ancient scroll", older and darker than the paper (light enough for the code inks)
+    --fm-scroll-border: #B89A64;
+
+    // Night sky: title + chapter transitions
+    --fm-dark-bg: #14112E;
+    --fm-dark-text: #F3ECD8;
+    --fm-dark-eyebrow: #E8B94A;  // bright gold on the night sky
+
+    // reveal.js theme variables (white.css sets the defaults on :root)
+    --r-background-color: #F2E8D0;
+    --r-main-font: 'Cormorant Garamond', Garamond, Georgia, serif;
+    --r-main-color: #2A1E14;
+    --r-heading-font: 'Cinzel', 'Trajan Pro', Georgia, serif;
+    --r-heading-color: #1A1640;
+    --r-heading-font-weight: 700;
+    --r-code-font: 'JetBrains Mono', Menlo, Consolas, monospace;
+    --r-link-color: #2E2A6B;
+    --r-link-color-hover: #9B2C1F;
+    --r-selection-background-color: #E8B94A;
+    --r-selection-color: #1A1640;
+
+    // Code highlighting, scoped to this theme
+    @include meta.load-css('highlight-ink');
+
+    // Parchment: light center, darker foxed edges, fine grain + large stains
+    .reveal-viewport {
+        background-color: var(--fm-bg);
+        background-image:
+            radial-gradient(ellipse at 50% 45%, rgba(255, 250, 236, 0.55) 0%, transparent 60%),
+            radial-gradient(ellipse at center, transparent 58%, rgba(110, 70, 20, 0.3) 100%),
+            noise(0.85, 3, 0.16, 240),
+            noise(0.006, 2, 0.12, 900);
+        background-size: 100% 100%, 100% 100%, 240px 240px, 900px 900px;
+    }
+
+    .reveal {
+        background: transparent;
+
+        // Art-nouveau gold frame around the page, hidden on the night sky
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            z-index: 2;
+            pointer-events: none;
+            background:
+                corner(0) left top / 84px 84px no-repeat,
+                corner(90) right top / 84px 84px no-repeat,
+                corner(180) right bottom / 84px 84px no-repeat,
+                corner(270) left bottom / 84px 84px no-repeat,
+                linear-gradient($gold, $gold) left 84px top 4px / calc(100% - 168px) 1.6px no-repeat,
+                linear-gradient($gold, $gold) left 84px top 10px / calc(100% - 168px) 0.8px no-repeat,
+                linear-gradient($gold, $gold) left 84px bottom 4px / calc(100% - 168px) 1.6px no-repeat,
+                linear-gradient($gold, $gold) left 84px bottom 10px / calc(100% - 168px) 0.8px no-repeat,
+                linear-gradient($gold, $gold) left 4px top 84px / 1.6px calc(100% - 168px) no-repeat,
+                linear-gradient($gold, $gold) left 10px top 84px / 0.8px calc(100% - 168px) no-repeat,
+                linear-gradient($gold, $gold) right 4px top 84px / 1.6px calc(100% - 168px) no-repeat,
+                linear-gradient($gold, $gold) right 10px top 84px / 0.8px calc(100% - 168px) no-repeat;
+            transition: opacity 0.4s ease;
+        }
+
+        &.has-dark-background::before {
+            opacity: 0;
+        }
+
+        // Same sizes as the classic theme (Source Sans Pro: x-height 0.486, cap height 0.656, ~0.40em per char).
+        // Cormorant (x 0.386, 0.376em per char) is scaled up ~14%: a bit larger letters, ~7% wider lines.
+        // Cinzel (cap 0.700, 0.546em per char, all small caps) is scaled down ~17%: titles ~10% wider than classic.
+        // JetBrains Mono has the same width as the default monospace: code is not adjusted.
+        .slides {
+            font-size-adjust: ex-height 0.44;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--r-heading-font);
+            font-size-adjust: cap-height 0.58;
+        }
+
+        code {
+            font-size-adjust: none;
+        }
+
+        // Page titles: illuminated initial in rubric red, gold divider underneath.
+        // Neither changes the layout: the initial keeps the line height, the divider sits in the title's bottom margin.
+        section:not(.dark-transition) h3 {
+            position: relative;
+
+            &::first-letter {
+                color: var(--fm-alert);
+                font-size: 1.2em;
+                line-height: 1;
+            }
+
+            &::after {
+                content: '';
+                position: absolute;
+                top: 100%;
+                left: 50%;
+                width: 8em;
+                max-width: 80%;
+                height: 0.32em;
+                transform: translateX(-50%);
+                background: $divider center / contain no-repeat;
+            }
+        }
+
+        .slide-lead {
+            font-style: italic;
+        }
+
+        // Chrome placed inside the frame
+        .slide-number {
+            left: 96px;
+            bottom: 12px;
+            border: 1px solid $gold;
+            background-color: var(--fm-arcane);
+            color: var(--fm-dark-text);
+            font-family: var(--r-heading-font);
+        }
+
+        .controls {
+            right: 40px;
+            bottom: 36px;
+            color: var(--fm-gold);
+        }
+
+        .progress {
+            color: var(--fm-gold);
+        }
+
+        // Code: ink on paper, ruled lines, double gold rule
+        pre.code-block {
+            border: 1px solid $gold;
+            border-radius: 2px;
+            outline: 0.8px solid rgba($gold, 0.6);
+            outline-offset: 4px;
+            background-color: var(--fm-surface);
+            box-shadow: 0 3px 10px rgba(80, 50, 10, 0.18);
+
+            // Opaque on purpose: line steps (data-line-numbers) stack one copy of the code per step,
+            // each copy must hide the ones below, or the dimmed lines never look dimmed
+            code {
+                background-color: var(--fm-surface);
+                background-image: repeating-linear-gradient(transparent 0 1.55em, rgba(110, 80, 30, 0.07) 1.55em calc(1.55em + 1px));
+                color: var(--fm-text);
+                font-variant-ligatures: none;
+                font-feature-settings: 'calt' 0, 'liga' 0;
+
+                &.has-highlights tr:not(.highlight-line) {
+                    opacity: 0.25;
+                }
+            }
+        }
+
+        // 2.0 code on the older scroll: darker paper, burnt edges
+        .still-here .era.ancient pre.code-block {
+            border-color: var(--fm-scroll-border);
+            outline-color: rgba(184, 154, 100, 0.7);
+            background-color: var(--fm-scroll);
+
+            code {
+                background-color: var(--fm-scroll);
+                background-image: none;
+                box-shadow: inset 0 0 24px rgba(110, 60, 10, 0.3);
+            }
+        }
+
+        // Cards (rune cards, change groups): fresh paper with a gold-leaf spine, a gold hairline and corner flourishes.
+        // Same box as the classic theme: the 4px spine replaces the purple border, the hairline is an inset shadow.
+        .rune-card,
+        .change-group {
+            border-left: 4px solid transparent;
+            border-image: linear-gradient(to bottom, #C99A2E, $gold 50%, #6E4A0A) 1;
+            border-radius: 0;
+            background:
+                card-corner(0) right 3px top 3px / 18px 18px no-repeat,
+                card-corner(90) right 3px bottom 3px / 18px 18px no-repeat,
+                var(--fm-surface);
+            box-shadow: inset 0 0 0 1px rgba($gold, 0.45), 0 2px 6px rgba(80, 50, 10, 0.14);
+        }
+
+        .rune-card strong,
+        .change-label {
+            font-family: var(--r-heading-font);
+            font-weight: 700;
+            color: var(--fm-arcane-dark);
+        }
+
+        // Era labels ("2.0 · 2011"): mostly digits, which Cormorant draws as small old-style figures.
+        // Lining figures, scaled on the cap height of Source Sans Pro: same size as the classic theme.
+        .still-here .era-label {
+            font-variant-numeric: lining-nums;
+            font-size-adjust: cap-height 0.656;
+        }
+
+        .anatomy-row-label {
+            font-family: var(--r-heading-font);
+            font-variant: normal;
+            color: var(--fm-gold);
+        }
+
+        // "Still here" stamp: a red wax seal, embossed letters, inner ring pressed by the signet
+        .still-here-stamp {
+            border: 3px solid #6E1A12;
+            border-radius: 46% 54% 50% 50% / 58% 44% 56% 42%;
+            background: radial-gradient(circle at 35% 30%, #B83A2E, var(--fm-alert) 55%, #6E1A12);
+            color: #FBE9D8;
+            font-family: var(--r-heading-font);
+            text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45), 0 -1px 0 rgba(255, 220, 200, 0.25);
+            outline: 1px dashed rgba(251, 233, 216, 0.55);
+            outline-offset: -8px;
+            box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(255, 180, 160, 0.3), 0 3px 8px rgba(60, 10, 5, 0.4);
+        }
+
+        // "Since" badge: glowing gold leaf (the former current-rune look)
+        .since-badge {
+            border-color: #6E4A0A;
+            border-radius: 3px;
+            background: linear-gradient(to bottom, #94691C, #6E4A0A);
+            color: #FFF8E6;
+            font-family: var(--r-heading-font);
+            text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+            box-shadow: 0 0 10px rgba(232, 185, 74, 0.65), inset 0 1px 0 rgba(255, 240, 200, 0.35);
+
+            &::before {
+                content: '✦ ';
+                color: #FFF1C9;
+            }
+        }
+
+        // Type tree: gold ink connectors, nodes as paper labels with a gold rule (same 2px border as the classic theme)
+        .type-tree {
+            --tree-line: 2px solid #{$gold};
+        }
+
+        .type-node {
+            border-color: $gold;
+            border-radius: 3px;
+            background: var(--fm-surface);
+            color: var(--fm-arcane-dark);
+            box-shadow: 0 2px 5px rgba(80, 50, 10, 0.15);
+
+            // The dev's own type: a sketch in faded ink
+            &.is-yours {
+                border-color: var(--fm-muted);
+                background: rgba(251, 245, 230, 0.6);
+            }
+
+            // The root of every type: gold leaf, glowing
+            &.is-root {
+                border-color: #6E4A0A;
+                background: linear-gradient(to bottom, #FFF6DC, #F3DFA8);
+                box-shadow: 0 0 12px rgba(232, 185, 74, 0.6), 0 2px 5px rgba(80, 50, 10, 0.2);
+            }
+        }
+
+        // Type extensions (3D layers in front of their type): paper labels with a gold rule, like the nodes
+        .slides section .type-ext.fragment {
+            border-color: $gold;
+            border-radius: 3px;
+            box-shadow: 0 2px 5px rgba(80, 50, 10, 0.15);
+
+            &.is-yours {
+                border-color: var(--fm-muted);
+                background: rgba(251, 245, 230, 0.6);
+            }
+        }
+
+        // Quotes: gold-leaf spine and an illuminated opening mark in rubric red, hanging in the left margin
+        blockquote.quote {
+            position: relative;
+            border-left: 4px solid transparent;
+            border-image: linear-gradient(to bottom, #C99A2E, $gold 50%, #6E4A0A) 1;
+
+            &::before {
+                content: '“';
+                position: absolute;
+                top: -0.3em;
+                left: -0.9em;
+                color: var(--fm-alert);
+                font-family: var(--r-heading-font);
+                font-size: 3em;
+                font-style: normal;
+                line-height: 1;
+                text-shadow: 1px 1px 0 rgba($gold, 0.6);
+            }
+
+            .quote-author {
+                font-family: var(--r-heading-font);
+                color: var(--fm-arcane-dark);
+            }
+
+            .quote-date {
+                border-left-color: rgba($gold, 0.6);
+                font-variant-numeric: lining-nums;
+            }
+        }
+    }
+
+    // Night sky (dark transitions): the slide background behind every `data-background-color="#1E1B3A"` slide
+    .reveal .slide-background[data-background-hash*='#1E1B3A'] {
+        background-color: var(--fm-dark-bg) !important;
+
+        .slide-background-content {
+            background-image:
+                $constellation-a,
+                $constellation-b,
+                radial-gradient(ellipse at 25% 20%, rgba(76, 52, 150, 0.45), transparent 55%),
+                radial-gradient(ellipse at 80% 85%, rgba(31, 77, 82, 0.5), transparent 55%),
+                $stars-small,
+                $stars-big;
+            background-size:
+                38% auto,
+                26% auto,
+                100% 100%,
+                100% 100%,
+                per-star($stars-small, 211px 211px),
+                per-star($stars-big, 307px 307px);
+            background-position:
+                right 4% top 6%,
+                left 5% bottom 8%,
+                center,
+                center,
+                per-star($stars-small, 0 0),
+                per-star($stars-big, 0 0);
+            background-repeat:
+                no-repeat,
+                no-repeat,
+                no-repeat,
+                no-repeat,
+                per-star($stars-small, repeat),
+                per-star($stars-big, repeat);
+        }
+    }
+
+    .reveal section.dark-transition {
+        // Celestial ring turning behind the title
+        &::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: -1;
+            width: 560px;
+            height: 560px;
+            margin: -280px 0 0 -280px;
+            background: celestial-ring() center / contain no-repeat;
+            opacity: 0.35;
+            animation: astral-ring 240s linear infinite;
+            pointer-events: none;
+        }
+
+        h2 {
+            font-family: 'Cinzel Decorative', var(--r-heading-font);
+            color: var(--fm-dark-eyebrow);
+            text-shadow: 0 0 22px rgba(232, 185, 74, 0.45), 0 0 2px rgba(232, 185, 74, 0.7);
+        }
+
+        .eyebrow {
+            font-family: var(--r-heading-font);
+            color: var(--fm-dark-text);
+            font-size: 0.7em;
+            letter-spacing: 0.25em;
+
+            &::before,
+            &::after {
+                content: '✦';
+                margin: 0 0.6em;
+                color: var(--fm-dark-eyebrow);
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .reveal section.dark-transition::before {
+            animation: none;
+        }
+    }
+}
+
+@keyframes astral-ring {
+    to {
+        transform: rotate(360deg);
+    }
+}

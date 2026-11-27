@@ -1,0 +1,39 @@
+<section data-since="2.0">
+    <h3>Form themes, by example</h3>
+
+    <p class="slide-lead">Extend a block, or write the block of your own type</p>
+
+    <pre class="code-block compact fragment" data-fragment-index="1"><code class="language-yaml" data-trim>
+twig:
+    form_themes: ['form/theme.html.twig']
+    </code></pre>
+
+    <div class="r-stack">
+        <div class="fragment" data-fragment-index="2">
+        <pre class="code-block fragment fade-out" data-fragment-index="6"><code class="language-twig" data-trim data-fragment-index="3">
+{% verbatim %}
+{% extends 'form_div_layout.html.twig' %}
+
+{% block form_row %}
+    {%- set row_attr = row_attr|merge({
+        class: ('form-row ' ~ row_attr.class|default(''))|trim,
+    }) -%}
+
+    {{ parent() }}
+{% endblock %}
+{% endverbatim %}
+        </code></pre>
+        </div>
+
+        <pre class="code-block fragment" data-fragment-index="6"><code class="language-twig" data-trim data-fragment-index="7">
+{% verbatim %}
+{% block phone_widget %}
+    &lt;div {{ block('widget_container_attributes') }}&gt;
+        {{- form_widget(form.country) -}}
+        {{- form_widget(form.number) -}}
+    &lt;/div&gt;
+{% endblock %}
+{% endverbatim %}
+        </code></pre>
+    </div>
+</section>

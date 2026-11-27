@@ -1,0 +1,38 @@
+<section data-since="2.0">
+    <h3>
+        Create new type from existing
+    </h3>
+
+    <p class="slide-lead">
+        Inherit with <code>getParent()</code>,
+        not with <code>extends</code>
+    </p>
+
+    <pre class="code-block fragment"><code class="language-php" data-trim data-line-numbers="|10-13|3-8,17-19">
+class SubjectType extends AbstractType
+{
+    private static array $choices = [
+        'I found a bug',
+        'I got a problem',
+        'I have a question',
+        'Just thanks',
+    ];
+
+    public function getParent(): string
+    {
+        return ChoiceType::class;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'choices' => array_combine(self::$choices, self::$choices),
+        ]);
+    }
+}
+    </code></pre>
+
+    <pre class="code-block fragment"><code class="language-php" data-trim>
+$builder->add('subject', SubjectType::class);
+    </code></pre>
+</section>

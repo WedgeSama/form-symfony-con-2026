@@ -1,0 +1,50 @@
+<section data-since="4.3">
+    <h3>A search form with clean URLs</h3>
+
+    <pre class="code-block compact fragment" data-fragment-index="1"><code class="language-plaintext" data-trim>
+/search?q=keyboard&amp;brand=logitech
+    </code></pre>
+
+    <pre class="code-block compact fragment" data-fragment-index="2"><code class="language-plaintext" data-trim>
+/search?product_search[q]=keyboard&amp;product_search[brand]=logitech
+    </code></pre>
+
+    <div class="r-stack">
+        <div class="fragment" data-fragment-index="3">
+        <pre class="code-block fragment fade-out" data-fragment-index="10"><code class="language-php" data-trim data-line-numbers="|1-10|12-15" data-fragment-index="4">
+public function configureOptions(OptionsResolver $resolver): void
+{
+    $resolver->setDefaults([
+        'data_class' => ProductSearch::class,
+        'method' => 'GET',
+        'csrf_protection' => false,
+        'allow_extra_fields' => true,
+        'block_prefix' => 'product_search',
+    ]);
+}
+
+public function getBlockPrefix(): string
+{
+    return '';
+}
+        </code></pre>
+        </div>
+
+        <div class="fragment" data-fragment-index="10">
+        <pre class="code-block fragment" data-fragment-index="10"><code class="language-twig" data-trim data-fragment-index="11">
+{% verbatim %}
+{% block product_search_widget %}
+    {%- set attr = attr|merge({
+        class: ('search-form ' ~ attr.class|default(''))|trim,
+    }) -%}
+    {{- block('form_widget_compound') -}}
+{% endblock %}
+{% endverbatim %}
+        </code></pre>
+    </div>
+    </div>
+
+    <pre class="code-block compact fragment" data-fragment-index="9"><code class="language-plaintext" data-trim>
+/search?q=keyboard&amp;brand=logitech&amp;page=10
+    </code></pre>
+</section>

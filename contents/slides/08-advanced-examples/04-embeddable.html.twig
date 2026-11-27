@@ -1,0 +1,86 @@
+<section>
+    <h3>Use object instead</h3>
+
+    <p class="slide-lead">Avoid using <code>inherit_data</code></p>
+
+    <div class="r-stack">
+        <div class="fragment" data-fragment-index="1">
+            <div class="fragment fade-out" data-fragment-index="5">
+                <pre class="code-block"><code class="language-php" data-trim data-fragment-index="2">
+class Customer
+{
+    #[Assert\Valid]
+    private Address $address;
+    // name, email…
+}
+                </code></pre>
+
+                <pre class="code-block"><code class="language-php" data-trim data-fragment-index="3">
+class Address
+{
+    private ?string $street = null;
+    private ?string $postalCode = null;
+    private ?string $city = null;
+    private ?string $country = null;
+    // getters and setters…
+}
+                </code></pre>
+            </div>
+        </div>
+
+        <div class="fragment" data-fragment-index="5">
+        <pre class="code-block fragment fade-out" data-fragment-index="8"><code class="language-php" data-trim data-line-numbers="|6-17|24" data-fragment-index="6">
+final class AddressType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('street', TextType::class, [
+                'required' => false,
+            ])
+            ->add('postalCode', TextType::class, [
+                'required' => false,
+            ])
+            ->add('city', TextType::class, [
+                'required' => false,
+            ])
+            ->add('country', CountryType::class, [
+                'required' => false,
+            ])
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => Address::class,
+        ]);
+    }
+}
+        </code></pre>
+        </div>
+
+        <div class="fragment" data-fragment-index="8">
+            <pre class="code-block"><code class="language-php" data-trim data-line-numbers="|8|15" data-fragment-index="9">
+final class CustomerType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('name')
+            ->add('email')
+            ->add('address', AddressType::class)
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => Customer::class,
+        ]);
+    }
+}
+            </code></pre>
+        </div>
+    </div>
+</section>

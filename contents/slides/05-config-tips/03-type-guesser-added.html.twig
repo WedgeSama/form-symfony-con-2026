@@ -1,0 +1,75 @@
+<section data-since="2.0">
+    <h3>
+        Type Guesser
+    </h3>
+
+    <p class="slide-lead">
+        With it<span class="fragment" data-fragment-index="12">, less code</span>
+    </p>
+
+    <div class="r-stack">
+        <div class="fragment" data-fragment-index="1">
+        <pre class="code-block fragment fade-out" data-fragment-index="10"><code class="language-php" data-trim data-line-numbers="|11-20|22-35" data-fragment-index="2">
+use Symfony\Component\Form\FormTypeGuesserInterface;
+use Symfony\Component\PropertyInfo\PropertyInfoExtractorInterface;
+
+final class DateTimeWindowTypeGuesser implements FormTypeGuesserInterface
+{
+    public function __construct(
+        private readonly PropertyInfoExtractorInterface $propertyInfo,
+    ) {
+    }
+
+    public function guessType(string $class, string $property): ?TypeGuess
+    {
+        $type = $this->propertyInfo->getType($class, $property);
+
+        if (null === $type || !$type->isIdentifiedBy(DateTimeWindow::class)) {
+            return null;
+        }
+
+        return new TypeGuess(DateTimeWindowType::class, [], Guess::HIGH_CONFIDENCE);
+    }
+
+    public function guessRequired(string $class, string $property): null
+    {
+        return null;
+    }
+
+    public function guessMaxLength(string $class, string $property): null
+    {
+        return null;
+    }
+
+    public function guessPattern(string $class, string $property): null
+    {
+        return null;
+    }
+
+}
+        </code></pre>
+        </div>
+
+        <div class="fragment" data-fragment-index="10">
+        <pre class="code-block fragment" data-fragment-index="10"><code class="language-php" data-trim data-line-numbers="|7" data-fragment-index="11">
+final class EventType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('title')
+            ->add('occurAt')
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => Event::class,
+        ]);
+    }
+}
+        </code></pre>
+    </div>
+    </div>
+</section>

@@ -1,0 +1,44 @@
+<section data-since="4.1">
+    <h3>Explain a field with <code>help</code></h3>
+
+    <div class="r-stack">
+        <div class="fragment fade-out" data-fragment-index="2">
+            <div class="field-parts">
+                <div class="fp-row">
+                    <div class="fp-part fp-label">
+                        Your email
+                        <span class="fp-call is-left">form_label()</span>
+                    </div>
+                    <div class="fp-part fp-errors">
+                        <b>Error</b> Provide a valid email address
+                        <span class="fp-call is-left">form_errors()</span>
+                    </div>
+                    <div class="fp-part fp-widget">
+                        <span class="fp-call is-right">form_widget()</span>
+                    </div>
+                    <div class="fp-part fp-help is-accent fragment" data-fragment-index="1">
+                        We send the confirmation to this address
+                        <span class="fp-call is-left is-accent">form_help()</span>
+                    </div>
+                    <span class="fp-call is-right is-row">form_row()</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="fragment" data-fragment-index="2">
+            <pre class="code-block"><code class="language-php" data-trim data-fragment-index="3">
+$builder->add('email', null, [
+    'help' => 'We send the confirmation to this address',
+]);
+$builder->add('phone', PhoneType::class, [
+    'help' => 'Stored in &lt;strong&gt;E.164&lt;/strong&gt; format',
+    'help_html' => true,
+]);
+            </code></pre>
+
+            <pre class="code-block compact fragment" data-fragment-index="6"><code class="language-twig" data-trim>
+{% verbatim %}{{ form_help(form.email) }}{% endverbatim %}
+            </code></pre>
+        </div>
+    </div>
+</section>

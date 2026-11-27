@@ -1,0 +1,20 @@
+<section data-since="2.1">
+    <h3>Normalize what you receive</h3>
+
+    <p class="slide-lead"><code>constraints</code>, in <code>FormTypeValidatorExtension</code></p>
+
+    <pre class="code-block fragment"><code class="language-php" data-trim>
+$resolver->setDefault('constraints', []);
+$resolver->setAllowedTypes('constraints', [Constraint::class, Constraint::class.'[]']);
+$resolver->setNormalizer('constraints', fn (Options $options, $constraints) =>
+    is_object($constraints) ? [$constraints] : (array) $constraints
+);
+    </code></pre>
+
+    <pre class="code-block compact fragment"><code class="language-php" data-trim>
+$builder->add('email', EmailType::class, [
+    'constraints' => new NotBlank(),
+]);
+// constraints: [NotBlank]
+    </code></pre>
+</section>

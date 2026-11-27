@@ -1,0 +1,32 @@
+<section data-since="2.0">
+    <h3>Form themes: the parts of a field</h3>
+
+    <div class="field-parts">
+        <div class="fp-row">
+            <div class="fp-part fp-label">
+                Your email
+                <span class="fp-call is-left fragment">form_label()</span>
+            </div>
+            <div class="fp-part fp-errors">
+                <b>Error</b> Provide a valid email address
+                <span class="fp-call is-left fragment">form_errors()</span>
+            </div>
+            <div class="fp-part fp-widget">
+                <span class="fp-call is-right fragment">form_widget()</span>
+            </div>
+            <div class="fp-part fp-help">
+                We send the confirmation to this address
+                <span class="fp-call is-left fragment">form_help()</span>
+            </div>
+            <span class="fp-call is-right is-row fragment">form_row()</span>
+        </div>
+    </div>
+
+
+    <p class="slide-lead fp-naming fragment">
+        <strong><code>EmailType</code></strong><br>
+        <code class="fragment">form_*</code> <span class="fragment">→ <code>form_widget form_label</code></span> <br>
+        <code class="fragment">text_*</code> <span class="fragment">→ <code>text_widget text_label</code></span> <br>
+        <code class="fragment">email_*</code> <span class="fragment">→ <code>email_widget email_label</code></span>
+    </p>
+</section>

@@ -1,0 +1,70 @@
+<section data-since="2.0">
+    <h3>Your own part: a <code>notice</code></h3>
+
+    <div class="r-stack">
+        <div class="fragment" data-fragment-index="1">
+        <pre class="code-block fragment fade-out" data-fragment-index="5"><code class="language-php" data-trim data-line-numbers="|3-6|8-12|14-17" data-fragment-index="2">
+final class NoticeExtension extends AbstractTypeExtension
+{
+    public static function getExtendedTypes(): iterable
+    {
+        return [FormType::class];
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefault('notice', null);
+        $resolver->setAllowedTypes('notice', ['null', 'string']);
+    }
+
+    public function buildView(FormView $view, FormInterface $form, array $options): void
+    {
+        $view->vars['notice'] = $options['notice'];
+    }
+}
+        </code></pre>
+        </div>
+
+        <div class="fragment" data-fragment-index="5">
+        <pre class="code-block fragment fade-out" data-fragment-index="7"><code class="language-php" data-trim data-fragment-index="6">
+final class FormNoticeExtension extends AbstractExtension
+{
+    public function getFunctions(): array
+    {
+        return [
+            new TwigFunction('form_notice', null, [
+                'node_class' => SearchAndRenderBlockNode::class,
+                'is_safe' => ['html'],
+            ]),
+        ];
+    }
+}
+        </code></pre>
+        </div>
+
+        <div class="fragment" data-fragment-index="7">
+            <pre class="code-block"><code class="language-twig" data-trim data-fragment-index="8">
+{% verbatim %}
+{% block form_notice %}
+    {%- if notice -%}
+        &lt;div id="{{ id }}_notice" class="form-notice"&gt;
+            {{- notice|trans({}, translation_domain) -}}
+        &lt;/div&gt;
+    {%- endif -%}
+{% endblock %}
+
+{% block form_row_render %}
+    {# … label, errors, widget, help #}
+    {{- form_notice(form) -}}
+{% endblock %}
+{% endverbatim %}
+            </code></pre>
+
+            <pre class="code-block compact fragment" data-fragment-index="11"><code class="language-php" data-trim>
+$builder->add('email', null, [
+    'notice' => 'We never share your email address',
+]);
+            </code></pre>
+        </div>
+    </div>
+</section>

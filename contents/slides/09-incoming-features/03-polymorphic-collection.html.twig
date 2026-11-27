@@ -1,0 +1,112 @@
+<section data-since="8.2">
+    <h3>Collections of different types</h3>
+
+    <div class="r-stack">
+        <div class="fragment" data-fragment-index="1">
+            <div class="fragment fade-out" data-fragment-index="6">
+                <pre class="code-block"><code class="language-php" data-trim data-fragment-index="2">
+final class Page
+{
+    #[Assert\NotBlank]
+    public ?string $title = null;
+
+    /** @var list&lt;Block&gt; */
+    #[Assert\Valid]
+    public array $blocks = [];
+}
+                </code></pre>
+
+                <pre class="code-block"><code class="language-php" data-trim data-fragment-index="3">
+abstract class Block
+{
+}
+
+final class TextBlock extends Block
+{
+    public ?string $content = null;
+}
+
+final class ColorBlock extends Block
+{
+    public ?string $color = null;
+}
+                </code></pre>
+            </div>
+        </div>
+
+        <div class="fragment" data-fragment-index="6">
+        <pre class="code-block fragment fade-out" data-fragment-index="11"><code class="language-php" data-trim data-line-numbers="|5-8|10-24" data-fragment-index="7">
+use Symfony\Component\Form\Extension\Core\Type\PolymorphicCollectionType;
+
+final class PageType extends AbstractType
+{
+    public function __construct(
+        private readonly BlockEntryTypeProvider $entryTypeProvider,
+    ) {
+    }
+
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('title')
+            ->add('blocks', PolymorphicCollectionType::class, [
+                'entry_types' => [
+                    'text' => TextBlockType::class,
+                    'color' => ColorBlockType::class,
+                ],
+                'entry_type_provider' => $this->entryTypeProvider,
+                'allow_add' => true,
+                'allow_delete' => true,
+            ])
+        ;
+    }
+}
+        </code></pre>
+        </div>
+
+        <div class="fragment" data-fragment-index="11">
+        <pre class="code-block fragment fade-out" data-fragment-index="15"><code class="language-php" data-trim data-line-numbers="|3-12|14-19" data-fragment-index="12">
+final class TextBlockType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('type', HiddenType::class, [
+                'mapped' => false,
+                'data' => 'text',
+            ])
+            ->add('content', TextareaType::class)
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => TextBlock::class,
+        ]);
+    }
+}
+        </code></pre>
+        </div>
+
+        <div class="fragment" data-fragment-index="15">
+        <pre class="code-block fragment" data-fragment-index="15"><code class="language-php" data-trim data-line-numbers="|3-9|11-14" data-fragment-index="16">
+final class BlockEntryTypeProvider implements EntryTypeProviderInterface
+{
+    public function forModelData(mixed $data): string
+    {
+        return match (true) {
+            $data instanceof TextBlock => 'text',
+            $data instanceof ColorBlock => 'color',
+        };
+    }
+
+    public function forSubmittedData(mixed $data): string
+    {
+        return $data['type'] ?? '';
+    }
+}
+        </code></pre>
+    </div>
+    </div>
+</section>

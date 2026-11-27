@@ -1,0 +1,53 @@
+<section data-since="2.0">
+    <h3>
+        Basis: Create your form
+    </h3>
+
+    <div class="r-stack">
+        <div class="fragment" data-fragment-index="1">
+        <pre class="code-block fragment fade-out" data-fragment-index="5"><code class="language-php" data-trim data-fragment-index="2">
+#[ORM\Entity]
+class Contact
+{
+    #[ORM\Id, ORM\GeneratedValue, ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 255)]
+    #[Assert\NotBlank]
+    private ?string $name = null;
+
+    #[ORM\Column(length: 255)]
+    #[Assert\NotBlank]
+    #[Assert\Email]
+    private ?string $email = null;
+
+    #[ORM\Column(length: 20, nullable: true)]
+    private ?string $phone = null;
+}
+        </code></pre>
+        </div>
+
+        <pre class="code-block fragment" data-fragment-index="5"><code class="language-php" data-trim data-line-numbers="|5-12|14-19" data-fragment-index="6">
+use Symfony\Component\Form\AbstractType;
+
+final class ContactType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('name')
+            ->add('email')
+            ->add('phone')
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => Contact::class,
+        ]);
+    }
+}
+        </code></pre>
+    </div>
+</section>

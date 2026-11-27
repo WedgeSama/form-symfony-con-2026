@@ -1,0 +1,27 @@
+<section data-since="4.2">
+    <h3>Nested options</h3>
+
+    <p class="slide-lead">Example: a map field and its <code>center</code></p>
+
+    <pre class="code-block fragment"><code class="language-php" data-trim>
+$resolver->setDefault('zoom', 12);
+
+$resolver->setOptions('center', function (OptionsResolver $center): void {
+    $center
+        ->setRequired(['lat', 'lng'])
+        ->setAllowedTypes('lat', 'float')
+        ->setAllowedTypes('lng', 'float')
+    ;
+});
+    </code></pre>
+
+    <pre class="code-block compact fragment"><code class="language-php" data-trim>
+$builder->add('venue', MapType::class, [
+    'zoom' => 8,
+    'center' => [
+        'lat' => 52.23,
+    ],
+]);
+// MissingOptionsException: The required option "center[lng]" is missing.
+    </code></pre>
+</section>
